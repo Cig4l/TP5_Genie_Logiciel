@@ -1,0 +1,20 @@
+package entities;
+
+import capabilities.Damaging;
+
+public class Mage extends Target {
+    private Damaging damageSystem;
+
+    public Mage(int maxHealth, BattleMagicStrategy damageSystem) {
+        super(maxHealth);
+        this.damageSystem = damageSystem;
+    }
+
+    public void attack(Target target) {
+        damageSystem.attack(target);
+    }
+
+    public Damaging getDamageSystem() {
+        return this.damageSystem;
+    }
+}
