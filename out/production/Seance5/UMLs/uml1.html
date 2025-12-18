@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagramme 1 - Problème et Solution</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.6.1/mermaid.min.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        h1 {
+            color: #2d3748;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #718096;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+        .section {
+            margin: 40px 0;
+            padding: 25px;
+            background: #f7fafc;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        .section h2 {
+            color: #667eea;
+            margin-top: 0;
+            font-size: 22px;
+        }
+        .problem {
+            border-left-color: #fc8181;
+        }
+        .problem h2 {
+            color: #fc8181;
+        }
+        .solution {
+            border-left-color: #68d391;
+        }
+        .solution h2 {
+            color: #68d391;
+        }
+        .mermaid {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .note {
+            background: #edf2f7;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 20px;
+            border-left: 3px solid #4299e1;
+        }
+        .note strong {
+            color: #2d3748;
+        }
+        .legend {
+            background: #fffaf0;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+        .legend-item {
+            margin: 5px 0;
+        }
+        .legend-symbol {
+            font-family: monospace;
+            background: white;
+            padding: 2px 6px;
+            border-radius: 3px;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Diagramme 1 : Le Problème de l'Héritage et la Solution par Composition</h1>
+        <p class="subtitle">Contexte : Fin de la Partie 1 du TP</p>
+
+        <div class="section problem">
+            <h2>❌ Le Problème : Héritage Rigide</h2>
+            <p><strong>Situation :</strong> Architecture classique avec héritage qui bloque l'évolution.</p>
+            
+            <div class="mermaid">
+classDiagram
+    class Item {
+        -String name
+        +getName() String
+    }
+    
+    class Weapon {
+        -int damage
+        +attack(Target) void
+        +getDamage() int
+    }
+    
+    class Potion {
+        -int healPower
+        +heal(Target) void
+        +getHealPower() int
+    }
+    
+    class Sword
+    class HealthPotion
+    class DruidStaff {
+        &lt;&lt;IMPOSSIBLE&gt;&gt;
+    }
+    class PoisonPotion {
+        &lt;&lt;IMPOSSIBLE&gt;&gt;
+    }
+    
+    Item <|-- Weapon
+    Item <|-- Potion
+    Weapon <|-- Sword
+    Potion <|-- HealthPotion
+            </div>
+
+            <div class="note">
+                <strong>Problème identifié :</strong> L'héritage force à choisir UNE seule lignée. 
+                Les items hybrides (attaque ET soin) sont impossibles à créer.
+                <ul style="margin-top: 10px; margin-left: 20px;">
+                    <li><strong>DruidStaff :</strong> Arme qui soigne → Hérite de Weapon ? Pas de heal(). Hérite de Potion ? Pas de attack().</li>
+                    <li><strong>PoisonPotion :</strong> Potion qui attaque → Même problème.</li>
+                    <li><strong>Héritage multiple :</strong> Interdit en Java !</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section solution">
+            <h2>✅ La Solution : Composition</h2>
+            <p><strong>Principe :</strong> Un item "a" des capacités au lieu "d'être" une catégorie.</p>
+            
+            <div class="mermaid">
+classDiagram
+    class Item {
+        -String name
+        +getName() String
+    }
+    
+    class DamageSystem {
+        -int baseDamage
+        +attack(Target) void
+        +getDamage() int
+    }
+    
+    class HealingSystem {
+        -int healPower
+        +heal(Target) void
+        +getHealPower() int
+    }
+    
+    class Sword {
+        -DamageSystem damageSystem
+        +attack(Target) void
+        +getDamage() int
+    }
+    
+    class HealthPotion {
+        -HealingSystem healingSystem
+        +heal(Target) void
+        +getHealPower() int
+    }
+    
+    class DruidStaff {
+        -DamageSystem damageSystem
+        -HealingSystem healingSystem
+        +attack(Target) void
+        +getDamage() int
+        +heal(Target) void
+        +getHealPower() int
+    }
+    
+    class PoisonPotion {
+        -DamageSystem damageSystem
+        +attack(Target) void
+        +getDamage() int
+    }
+    
+    Item <|-- Sword
+    Item <|-- HealthPotion
+    Item <|-- DruidStaff
+    Item <|-- PoisonPotion
+    
+    Sword *-- DamageSystem
+    HealthPotion *-- HealingSystem
+    DruidStaff *-- DamageSystem
+    DruidStaff *-- HealingSystem
+    PoisonPotion *-- DamageSystem
+            </div>
+
+            <div class="note">
+                <strong>Solution :</strong> Les items <em>composent</em> leurs capacités en contenant 
+                les systèmes nécessaires.
+                <br><br>
+                <strong>✅ Résolu :</strong>
+                <ul style="margin-left: 20px;">
+                    <li>DruidStaff combine les deux systèmes grâce à la composition</li>
+                    <li>PoisonPotion peut attaquer (contient DamageSystem)</li>
+                    <li>Chaque item compose ses capacités selon ses besoins</li>
+                </ul>
+                <strong>⚠️ Limite restante :</strong> Les items sont couplés aux types concrets 
+                (DamageSystem, HealingSystem). C'est ce qu'on résoudra dans la Partie 2 avec les interfaces et le Strategy Pattern.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'default',
+            themeVariables: {
+                primaryColor: '#667eea',
+                primaryTextColor: '#2d3748',
+                primaryBorderColor: '#5a67d8',
+                lineColor: '#4a5568',
+                secondaryColor: '#68d391',
+                tertiaryColor: '#fc8181'
+            }
+        });
+    </script>
+</body>
+</html>

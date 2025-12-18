@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagramme 2 - Strategy Pattern</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.6.1/mermaid.min.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            min-height: 100vh;
+        }
+        .container {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        h1 {
+            color: #2d3748;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #718096;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+        .section {
+            margin: 40px 0;
+            padding: 25px;
+            background: #f7fafc;
+            border-radius: 8px;
+            border-left: 4px solid #f5576c;
+        }
+        .section h2 {
+            color: #f5576c;
+            margin-top: 0;
+            font-size: 22px;
+        }
+        .mermaid {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .note {
+            background: #edf2f7;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 20px;
+            border-left: 3px solid #4299e1;
+        }
+        .note strong {
+            color: #2d3748;
+        }
+        .key-concept {
+            background: #fffaf0;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border: 2px solid #f5576c;
+        }
+        .key-concept h3 {
+            color: #f5576c;
+            margin-top: 0;
+        }
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .comparison-box {
+            padding: 20px;
+            border-radius: 6px;
+        }
+        .before {
+            background: #fed7d7;
+            border: 2px solid #fc8181;
+        }
+        .after {
+            background: #c6f6d5;
+            border: 2px solid #68d391;
+        }
+        .comparison-box h4 {
+            margin-top: 0;
+        }
+        .legend {
+            background: #fffaf0;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+        .legend-item {
+            margin: 5px 0;
+        }
+        .legend-symbol {
+            font-family: monospace;
+            background: white;
+            padding: 2px 6px;
+            border-radius: 3px;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Diagramme 2 : Strategy Pattern et Injection de Dépendances</h1>
+        <p class="subtitle">Contexte : Cœur de la Partie 2 du TP</p>
+
+        <div class="section">
+            <h2>🎯 Les Interfaces de Capacités</h2>
+            <p><strong>Rôle :</strong> Définir les contrats que les items et les strategies doivent respecter.</p>
+            
+            <div class="mermaid">
+classDiagram
+    class Damaging {
+        &lt;&lt;interface&gt;&gt;
+        +attack(Target) void
+        +getDamage() int
+    }
+    
+    class Healing {
+        &lt;&lt;interface&gt;&gt;
+        +heal(Target) void
+        +getHealPower() int
+    }
+            </div>
+
+            <div class="note">
+                <strong>Principe :</strong> Les interfaces déclarent les capacités. Un item qui 
+                implémente <code>Damaging</code> garantit qu'il sait attaquer. Un item qui implémente 
+                <code>Healing</code> garantit qu'il sait soigner.
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🔄 Les Strategies Interchangeables</h2>
+            <p><strong>Pattern :</strong> Plusieurs implémentations du même contrat = comportements interchangeables.</p>
+            
+            <div class="mermaid">
+classDiagram
+    class Damaging {
+        &lt;&lt;interface&gt;&gt;
+        +attack(Target) void
+        +getDamage() int
+    }
+    
+    class MeleeDamageStrategy {
+        -int baseDamage
+        +attack(Target) void
+        +getDamage() int
+    }
+    
+    class MagicDamageStrategy {
+        -int baseDamage
+        +attack(Target) void
+        +getDamage() int
+    }
+    
+    class CriticalDamageStrategy {
+        -int baseDamage
+        -double critChance
+        +attack(Target) void
+        +getDamage() int
+    }
+    
+    class StunDamageStrategy {
+        -int baseDamage
+        -int stunDuration
+        -double stunChance
+        +attack(Target) void
+        +getDamage() int
+    }
+    
+    Damaging <|.. MeleeDamageStrategy
+    Damaging <|.. MagicDamageStrategy
+    Damaging <|.. CriticalDamageStrategy
+    Damaging <|.. StunDamageStrategy
+            </div>
+
+            <div class="key-concept">
+                <h3>💡 Concept clé : Strategy Pattern</h3>
+                <p>Toutes ces strategies implémentent la même interface <code>Damaging</code>, 
+                ce qui les rend <strong>interchangeables</strong>. On peut utiliser n'importe 
+                laquelle sans changer le code qui l'utilise.</p>
+                <p style="margin-top: 10px;"><strong>Remarque importante :</strong> Chaque strategy peut avoir ses propres 
+                attributs spécifiques (stunDuration, critChance...) tout en respectant le même contrat.</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>💉 Injection de Dépendances</h2>
+            <p><strong>Principe :</strong> Ne pas créer ses dépendances, les recevoir en paramètre.</p>
+            
+            <div class="comparison">
+                <div class="comparison-box before">
+                    <h4>❌ Avant (Partie 1)</h4>
+                    <p><strong>Constructeur Sword :</strong></p>
+                    <p style="font-family: monospace; font-size: 14px;">
+                        Sword(name, damage) {<br>
+                        &nbsp;&nbsp;this.system = new DamageSystem(damage);<br>
+                        }
+                    </p>
+                    <p style="margin-top: 10px;"><strong>Problème :</strong> Sword est couplée à DamageSystem (type concret). 
+                    Impossible de changer le comportement.</p>
+                </div>
+                
+                <div class="comparison-box after">
+                    <h4>✅ Après (Partie 2)</h4>
+                    <p><strong>Constructeur Sword :</strong></p>
+                    <p style="font-family: monospace; font-size: 14px;">
+                        Sword(name, Damaging strategy) {<br>
+                        &nbsp;&nbsp;this.strategy = strategy;<br>
+                        }
+                    </p>
+                    <p style="margin-top: 10px;"><strong>Bénéfice :</strong> Sword accepte n'importe quelle strategy 
+                    (Melee, Magic, Critical...). Comportement flexible !</p>
+                </div>
+            </div>
+
+            <div class="mermaid">
+classDiagram
+    class Item {
+        -String name
+    }
+    
+    class Damaging {
+        &lt;&lt;interface&gt;&gt;
+    }
+    
+    class Sword {
+        -Damaging strategy
+        +Sword(name, strategy)
+    }
+    
+    class DruidStaff {
+        -Damaging damageStrategy
+        -Healing healStrategy
+        +DruidStaff(name, dmgStrat, healStrat)
+    }
+    
+    class MeleeDamageStrategy
+    class MagicDamageStrategy
+    
+    Item <|-- Sword
+    Item <|-- DruidStaff
+    Damaging <|.. Sword
+    Damaging <|.. DruidStaff
+    
+    Sword o-- Damaging
+    DruidStaff o-- Damaging
+    
+    Damaging <|.. MeleeDamageStrategy
+    Damaging <|.. MagicDamageStrategy
+            </div>
+
+            <div class="key-concept">
+                <h3>💡 Concept clé : Inversion de Contrôle</h3>
+                <p><strong>Avant :</strong> "Je décide de mon implémentation et je la crée"</p>
+                <p><strong>Après :</strong> "On me donne une implémentation, je l'utilise"</p>
+                <p style="margin-top: 10px;">C'est l'<strong>inversion de contrôle</strong> : la décision de création 
+                sort de la classe. Sword ne connaît plus MeleeDamageStrategy, seulement l'interface Damaging.</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🔗 Pattern Wrapper / Délégation</h2>
+            <p><strong>Comment ça marche :</strong> Sword implémente Damaging en déléguant à une autre Damaging.</p>
+            
+            <div class="mermaid">
+classDiagram
+    class Damaging {
+        &lt;&lt;interface&gt;&gt;
+        +attack(Target) void
+        +getDamage() int
+    }
+    
+    class Sword {
+        -Damaging strategy
+        +attack(Target) void
+        +getDamage() int
+    }
+    
+    class MeleeDamageStrategy {
+        -int baseDamage
+        +attack(Target) void
+        +getDamage() int
+    }
+    
+    Damaging <|.. Sword
+    Damaging <|.. MeleeDamageStrategy
+    Sword o-- Damaging
+            </div>
+
+            <div class="note">
+                <strong>Pattern Wrapper :</strong> Sword est une "enveloppe" qui transmet les 
+                appels à sa strategy. Elle implémente une interface uniquement en déléguant 
+                à un autre objet qui implémente la même interface.
+                <p style="margin-top: 10px;"><strong>Implémentation :</strong> Les méthodes attack() et getDamage() 
+                de Sword appellent simplement strategy.attack() et strategy.getDamage(). Pure délégation.</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>✨ Principe Ouvert/Fermé (SOLID)</h2>
+            
+            <div class="key-concept">
+                <h3>🎯 Résultat : Extensibilité sans Modification</h3>
+                <p><strong>Ouvert à l'extension :</strong> Vous pouvez créer CriticalDamageStrategy, 
+                StunDamageStrategy, etc. sans toucher au code de Sword.</p>
+                <p><strong>Fermé à la modification :</strong> Le code de Sword ne change jamais. 
+                Il fonctionne avec n'importe quelle strategy qui implémente Damaging.</p>
+                <p style="margin-top: 15px;"><strong>Exemple :</strong> DruidStaff peut recevoir une CriticalDamageStrategy 
+                (jamais prévu initialement !) sans modification de DruidStaff. C'est la puissance du découplage.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'default',
+            themeVariables: {
+                primaryColor: '#f5576c',
+                primaryTextColor: '#2d3748',
+                primaryBorderColor: '#f093fb',
+                lineColor: '#4a5568'
+            }
+        });
+    </script>
+</body>
+</html>

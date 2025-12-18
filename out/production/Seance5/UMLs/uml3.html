@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagramme 3 - Chain of Responsibility</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.6.1/mermaid.min.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            min-height: 100vh;
+        }
+        .container {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        h1 {
+            color: #2d3748;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #718096;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+        .section {
+            margin: 40px 0;
+            padding: 25px;
+            background: #f7fafc;
+            border-radius: 8px;
+            border-left: 4px solid #7ca19f;
+        }
+        .section h2 {
+            color: #7099fa;
+            margin-top: 0;
+            font-size: 22px;
+        }
+        .mermaid {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .note {
+            background: #edf2f7;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 20px;
+            border-left: 3px solid #4299e1;
+        }
+        .note strong {
+            color: #2d3748;
+        }
+        .key-concept {
+            background: #fffaf0;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border: 2px solid #70bafa;
+        }
+        .key-concept h3 {
+            color: #70acfa;
+            margin-top: 0;
+        }
+        .example-box {
+            background: #f0fff4;
+            border: 2px solid #68d391;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .example-box h3 {
+            color: #38a169;
+            margin-top: 0;
+        }
+        .step {
+            background: white;
+            padding: 10px 15px;
+            margin: 10px 0;
+            border-radius: 6px;
+            border-left: 4px solid #fa709a;
+        }
+        .step-number {
+            background: #fa709a;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        .flow-diagram {
+            background: linear-gradient(to right, #73669b, #7a4dad);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: center;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        .legend {
+            background: #fffaf0;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+        .legend-item {
+            margin: 5px 0;
+        }
+        .legend-symbol {
+            font-family: monospace;
+            background: white;
+            padding: 2px 6px;
+            border-radius: 3px;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Diagramme 3 : Chain of Responsibility - Les Enchantements</h1>
+        <p class="subtitle">Contexte : Cœur de la Partie 3 du TP</p>
+
+        <div class="section">
+            <h2>🎯 L'Interface Enchantable</h2>
+            <p><strong>Rôle :</strong> Définir le contrat pour les enchantements qui transforment les valeurs.</p>
+            
+            <div class="mermaid">
+classDiagram
+    class Enchantable {
+        &lt;&lt;interface&gt;&gt;
+        +modifyValue(int baseValue) int
+        +modifyName(String baseName) String
+        +setNext(Enchantable next) void
+    }
+            </div>
+
+            <div class="note">
+                <strong>Principe :</strong> Chaque enchantement peut transformer une valeur, 
+                modifier un nom, et pointer vers le prochain enchantement dans la chaîne.
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><strong>modifyValue :</strong> Transforme une valeur (ex: +10 ou ×1.5)</li>
+                    <li><strong>modifyName :</strong> Ajoute un préfixe (ex: "Flaming")</li>
+                    <li><strong>setNext :</strong> Chaîne l'enchantement suivant</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🔗 Structure de la Chaîne</h2>
+            <p><strong>Pattern :</strong> Chaque enchantement contient une référence au suivant.</p>
+            
+            <div class="mermaid">
+classDiagram
+    class Enchantable {
+        &lt;&lt;interface&gt;&gt;
+    }
+    
+    class FireEnchantment {
+        -int bonusDamage
+        -String prefix
+        -Enchantable next
+    }
+    
+    class IceEnchantment {
+        -double multiplier
+        -String prefix
+        -Enchantable next
+    }
+    
+    class CurseEnchantment {
+        -int penalty
+        -String prefix
+        -Enchantable next
+    }
+    
+    Enchantable <|.. FireEnchantment
+    Enchantable <|.. IceEnchantment
+    Enchantable <|.. CurseEnchantment
+    
+    FireEnchantment o-- Enchantable
+    IceEnchantment o-- Enchantable
+    CurseEnchantment o-- Enchantable
+            </div>
+
+            <div class="key-concept">
+                <h3>💡 Concept clé : Chain of Responsibility</h3>
+                <p>Chaque enchantement fait <strong>son</strong> traitement, puis si un suivant 
+                existe, lui passe le résultat transformé. La chaîne se construit dynamiquement 
+                et s'arrête naturellement quand <code>next == null</code>.</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>⚙️ Algorithme du Pattern</h2>
+            <p><strong>Principe :</strong> Chaque maillon traite puis délègue au suivant.</p>
+
+            <div class="flow-diagram">
+                Fire (+10) → Ice (×1.5) → Curse (-5) → null
+            </div>
+
+            <div class="step">
+                <span class="step-number">1</span>
+                <strong>Traiter :</strong> Appliquer ma propre transformation sur la valeur reçue
+            </div>
+            <div class="step">
+                <span class="step-number">2</span>
+                <strong>Déléguer :</strong> Si next existe, lui passer la valeur transformée
+            </div>
+            <div class="step">
+                <span class="step-number">3</span>
+                <strong>Retourner :</strong> Le résultat final (après tous les maillons)
+            </div>
+
+            <div class="note">
+                <strong>Implémentation typique :</strong> La méthode modifyValue() applique la transformation 
+                locale (ex: +10), puis si next n'est pas null, appelle next.modifyValue() avec la nouvelle valeur. 
+                Même logique pour modifyName().
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>📈 Exemple Concret : Séquence d'Exécution</h2>
+            <p><strong>Scénario :</strong> Épée de base à 50 dégâts avec Fire → Ice → Curse</p>
+
+            <div class="mermaid">
+sequenceDiagram
+    participant Client
+    participant Fire as Fire(+10)
+    participant Ice as Ice(×1.5)
+    participant Curse as Curse(-5)
+    
+    Client->>Fire: modifyValue(50)
+    Note over Fire: 50 + 10 = 60
+    Fire->>Ice: modifyValue(60)
+    Note over Ice: 60 × 1.5 = 90
+    Ice->>Curse: modifyValue(90)
+    Note over Curse: 90 - 5 = 85
+    Curse-->>Ice: return 85
+    Ice-->>Fire: return 85
+    Fire-->>Client: return 85
+            </div>
+
+            <div class="example-box">
+                <h3>📝 Déroulement pas à pas :</h3>
+                <ol style="margin-left: 20px;">
+                    <li><strong>Client appelle :</strong> <code>fire.modifyValue(50)</code></li>
+                    <li><strong>Fire traite :</strong> 50 + 10 = 60</li>
+                    <li><strong>Fire délègue :</strong> <code>ice.modifyValue(60)</code></li>
+                    <li><strong>Ice traite :</strong> 60 × 1.5 = 90</li>
+                    <li><strong>Ice délègue :</strong> <code>curse.modifyValue(90)</code></li>
+                    <li><strong>Curse traite :</strong> 90 - 5 = 85</li>
+                    <li><strong>Curse retourne :</strong> 85 (next == null, fin de chaîne)</li>
+                    <li><strong>Ice retourne :</strong> 85 (reçu de Curse)</li>
+                    <li><strong>Fire retourne :</strong> 85 (reçu d'Ice)</li>
+                    <li><strong>Client reçoit :</strong> 85 dégâts finaux</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🔧 Construction de la Chaîne</h2>
+            <p><strong>Processus :</strong> Comment construire et utiliser une chaîne d'enchantements.</p>
+
+            <div class="note">
+                <strong>Étapes de construction :</strong>
+                <ol style="margin-left: 20px; margin-top: 10px;">
+                    <li>Créer les enchantements individuels (Fire, Ice, Curse...)</li>
+                    <li>Chaîner avec setNext() : fire.setNext(ice), ice.setNext(curse)</li>
+                    <li>Attacher la chaîne à l'item : sword.setEnchantments(fire)</li>
+                    <li>Utiliser l'item : les enchantements s'appliquent automatiquement</li>
+                </ol>
+                <p style="margin-top: 15px;"><strong>Important :</strong> L'ordre des enchantements dans la chaîne 
+                change le résultat final ! Fire → Ice → Curse donne un résultat différent de Curse → Ice → Fire.</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>✨ Avantages du Pattern</h2>
+            
+            <div class="key-concept">
+                <h3>🎯 Flexibilité et Extensibilité</h3>
+                <ul style="margin-left: 20px;">
+                    <li><strong>Dynamique :</strong> La chaîne peut être construite et modifiée à l'exécution</li>
+                    <li><strong>Modulaire :</strong> Ajouter un nouvel enchantement = créer une nouvelle classe</li>
+                    <li><strong>Combinable :</strong> N'importe quel ordre, n'importe quelle longueur de chaîne</li>
+                    <li><strong>Réutilisable :</strong> Les mêmes enchantements peuvent être utilisés par plusieurs items</li>
+                    <li><strong>Ouvert/Fermé :</strong> Extension sans modification du code existant</li>
+                </ul>
+            </div>
+
+            <div class="example-box">
+                <h3>💡 Exemples de Configurations :</h3>
+                <ul style="margin-left: 20px;">
+                    <li><strong>Chaîne courte :</strong> Fire → Ice</li>
+                    <li><strong>Chaîne longue :</strong> Fire → Ice → Holy → Curse</li>
+                    <li><strong>Chaîne simple :</strong> Curse (seul, sans next)</li>
+                    <li><strong>Répétition :</strong> Fire → Fire → Fire (cumul +30)</li>
+                    <li><strong>Ordre alternatif :</strong> Curse → Fire → Ice (résultat différent !)</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'default',
+            themeVariables: {
+                primaryColor: '#fa709a',
+                primaryTextColor: '#2d3748',
+                primaryBorderColor: '#fee140',
+                lineColor: '#4a5568'
+            }
+        });
+    </script>
+</body>
+</html>

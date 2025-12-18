@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TP4 - Diagrammes UML</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+        }
+        .header h1 {
+            font-size: 42px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .header p {
+            font-size: 18px;
+            opacity: 0.95;
+        }
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+        .card-number {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: bold;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+        .card h2 {
+            color: #2d3748;
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+        .card-context {
+            color: #718096;
+            font-size: 14px;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+        .card p {
+            color: #4a5568;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+        .tag {
+            background: #edf2f7;
+            color: #4a5568;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .tag.pattern {
+            background: #bee3f8;
+            color: #2c5282;
+        }
+        .tag.partie {
+            background: #fbd38d;
+            color: #7c2d12;
+        }
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        .info-box {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .info-box h3 {
+            color: #2d3748;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+        .info-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .info-box li {
+            color: #4a5568;
+            padding: 8px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .info-box li:last-child {
+            border-bottom: none;
+        }
+        .info-box strong {
+            color: #667eea;
+        }
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 50px;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 TP4 - Diagrammes UML</h1>
+            <p>Découplage et Modularité : Système d'Inventaire RPG</p>
+        </div>
+
+        <div class="cards-grid">
+            <div class="card" onclick="window.open('./UMLs/uml1.html', '_blank')">
+                <div class="card-number">1</div>
+                <h2>Problème et Solution par Composition</h2>
+                <div class="card-context">📍 Contexte : Fin de la Partie 1</div>
+                <p>
+                    Compare l'héritage rigide (le problème du Bâton de Druide) avec 
+                    la solution par composition. Montre comment les items peuvent 
+                    combiner plusieurs systèmes.
+                </p>
+                <div class="card-tags">
+                    <span class="tag partie">Partie 1</span>
+                    <span class="tag pattern">Composition</span>
+                </div>
+            </div>
+
+            <div class="card" onclick="window.open('./UMLs/uml2.html', '_blank')">
+                <div class="card-number">2</div>
+                <h2>Strategy Pattern et Injection</h2>
+                <div class="card-context">📍 Contexte : Cœur de la Partie 2</div>
+                <p>
+                    Explique le Strategy Pattern, l'injection de dépendances, et 
+                    l'inversion de contrôle. Montre comment les strategies deviennent 
+                    interchangeables.
+                </p>
+                <div class="card-tags">
+                    <span class="tag partie">Partie 2</span>
+                    <span class="tag pattern">Strategy</span>
+                    <span class="tag pattern">Injection</span>
+                    <span class="tag pattern">Wrapper</span>
+                </div>
+            </div>
+
+            <div class="card" onclick="window.open('./UMLs/uml3.html', '_blank')">
+                <div class="card-number">3</div>
+                <h2>Chain of Responsibility</h2>
+                <div class="card-context">📍 Contexte : Cœur de la Partie 3</div>
+                <p>
+                    Détaille le pattern Chain of Responsibility pour les enchantements. 
+                    Montre comment chaque maillon traite puis passe au suivant, avec 
+                    diagramme de séquence.
+                </p>
+                <div class="card-tags">
+                    <span class="tag partie">Partie 3</span>
+                    <span class="tag pattern">Chain of Responsibility</span>
+                </div>
+            </div>
+
+            <div class="card" onclick="window.open('./UMLs/uml4.html', '_blank')">
+                <div class="card-number">4</div>
+                <h2>Architecture Finale Complète</h2>
+                <div class="card-context">📍 Contexte : Fin du TP (vue d'ensemble)</div>
+                <p>
+                    Vue d'ensemble de l'architecture finale avec Items + Strategies + 
+                    Enchantements. Explique le flux complet et la double interface 
+                    EnchantableDamaging.
+                </p>
+                <div class="card-tags">
+                    <span class="tag partie">Toutes les parties</span>
+                    <span class="tag pattern">Vue d'ensemble</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <h3>📚 Guide d'Utilisation</h3>
+            <ul>
+                <li><strong>Diagramme 1</strong> → Consultez-le au début du TP pour comprendre le problème et après la Partie 1</li>
+                <li><strong>Diagramme 2</strong> → Référence pour toute la Partie 2 (Strategy Pattern)</li>
+                <li><strong>Diagramme 3</strong> → Référence pour la Partie 3 (Enchantements)</li>
+                <li><strong>Diagramme 4</strong> → Consultez-le à la fin pour voir l'architecture complète</li>
+            </ul>
+        </div>
+
+        <div class="info-box">
+            <h3>💡 Conseils</h3>
+            <ul>
+                <li>Cliquez sur une carte pour ouvrir le diagramme dans un nouvel onglet</li>
+                <li>Les diagrammes sont interactifs et incluent des explications détaillées</li>
+                <li>Gardez les diagrammes ouverts pendant que vous codez pour référence</li>
+                <li>Les diagrammes de séquence montrent le flux d'exécution étape par étape</li>
+            </ul>
+        </div>
+
+        <div class="footer">
+            <p>TP4 - Découplage et Modularité | Annexe - Diagrammes UML</p>
+        </div>
+    </div>
+
+    <script>
+        // Ajouter un effet visuel au survol
+        document.querySelectorAll('.card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.borderTop = '4px solid #667eea';
+            });
+            card.addEventListener('mouseleave', function() {
+                this.style.borderTop = 'none';
+            });
+        });
+    </script>
+</body>
+</html>
