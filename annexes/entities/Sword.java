@@ -2,8 +2,8 @@ package entities;
 
 import capabilities.Damaging;
 
-public class Sword extends Item {
-    Damaging damageSystem;
+public class Sword extends Item implements Damaging {
+    protected Damaging damageSystem;
 
     public Sword(Damaging damageSystem, String name) {
         super(name);
@@ -17,6 +17,17 @@ public class Sword extends Item {
 
     public void attack(Target target) {
         damageSystem.attack(target);
+    }
+
+    // TODO
+    @Override
+    public int getBaseDamages() {
+        return 0;
+    }
+
+    @Override
+    public void setBaseDamages(int baseDamages) {
+
     }
 
     public int getDamage() {

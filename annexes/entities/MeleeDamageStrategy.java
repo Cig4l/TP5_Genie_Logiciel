@@ -1,8 +1,9 @@
 package entities;
 
-import capabilities.Damaging;
+import capabilities.Enchantable;
+import capabilities.EnchantableDamaging;
 
-public class MeleeDamageStrategy implements Damaging {
+public class MeleeDamageStrategy implements EnchantableDamaging {
     private int baseDamages;
 
     public MeleeDamageStrategy(int baseDamages) {
@@ -10,9 +11,28 @@ public class MeleeDamageStrategy implements Damaging {
     }
 
     @Override
+    public void attack(Target target, Enchantable enchantments) {
+        if(enchantments == null) {
+            this.attack(target);
+        }
+        target.takeDamage(getDamage(enchantments));
+    }
+
+    @Override
     public void attack(Target target) {
         target.takeDamage(baseDamages);
     }
+
+    @Override
+    public int getDamage(Enchantable enchantments) {
+        if(enchantments == null) {
+            return this.getBaseDamages();
+        }
+
+        return enchantments.modifyValue(baseDamages);
+    }
+
+
 
     @Override
     public int getBaseDamages() {
