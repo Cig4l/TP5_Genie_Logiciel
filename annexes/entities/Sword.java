@@ -7,6 +7,11 @@ public class Sword extends Item {
 
     public Sword(Damaging damageSystem, String name) {
         super(name);
+
+        if(damageSystem == null) {
+            throw new IllegalArgumentException("Damage system should not be null");
+        }
+
         this.damageSystem = damageSystem;
     }
 
@@ -24,5 +29,9 @@ public class Sword extends Item {
 
     public Damaging getDamageSystem() {
         return this.damageSystem;
+    }
+
+    public void setDamageSystem(Damaging ds) {
+        this.damageSystem = ds;
     }
 }

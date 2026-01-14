@@ -7,6 +7,11 @@ public class Mage extends Target {
 
     public Mage(int maxHealth, BattleMagicStrategy damageSystem) {
         super(maxHealth);
+
+        if(damageSystem == null) {
+            throw new IllegalArgumentException("Damage system should not be null");
+        }
+
         this.damageSystem = damageSystem;
     }
 

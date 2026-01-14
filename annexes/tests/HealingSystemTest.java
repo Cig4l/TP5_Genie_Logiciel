@@ -37,7 +37,6 @@ public class HealingSystemTest {
     @Test
     void shouldNotAcceptNegativeValue() {
         healingSystem.setBaseHealing(-20);
-        healingSystem.heal(target);
 
         Exception exception = assertThrows(IllegalArgumentException.class, () -> {
             healingSystem.heal(target);

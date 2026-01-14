@@ -7,6 +7,11 @@ public class Healer extends Target {
 
     public Healer(int maxHealth, Healing healingSystem) {
         super(maxHealth);
+
+        if(healingSystem == null) {
+            throw new IllegalArgumentException("Healing system should not be null");
+        }
+
         this.healingSystem = healingSystem;
     }
 

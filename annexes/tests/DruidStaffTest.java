@@ -6,8 +6,7 @@ import org.junit.jupiter.api.Test;
 import capabilities.Damaging;
 import capabilities.Healing;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class DruidStaffTest {
     private DruidStaff druidStaff;
@@ -50,7 +49,28 @@ public class DruidStaffTest {
     }
 
     @Test
-    void shouldHaveStrategy() {
+    void shouldHaveHealingStrategy() {
         assertNotNull(druidStaff.getHealingSystem());
+    }
+
+    @Test
+    void shouldHaveDamagingStrategy() {
+        assertNotNull(druidStaff.getDamageSystem());
+    }
+
+    @Test
+    void shouldChangeDamagingStrategy() {
+        Damaging newStrategy = new MeleeDamageStrategy(50);
+        druidStaff.setDamageSystem(newStrategy);
+
+        assertInstanceOf(MeleeDamageStrategy.class, druidStaff.getDamageSystem());
+    }
+
+    @Test
+    void shouldChangeHealingStrategy() {
+        Healing newStrategy = new RegenerationStrategy(50);
+        druidStaff.setHealingSystem(newStrategy);
+
+        assertInstanceOf(RegenerationStrategy.class, druidStaff.getHealingSystem());
     }
 }

@@ -9,6 +9,14 @@ public class DruidStaff extends Item {
 
     public DruidStaff(String name, Healing healingSystem, Damaging damageSystem) {
         super(name);
+
+        if(damageSystem == null) {
+            throw new IllegalArgumentException("Damage system should not be null");
+        }
+        if(healingSystem == null) {
+            throw new IllegalArgumentException("Healing system should not be null");
+        }
+
         this.healingSystem = healingSystem;
         this.damageSystem = damageSystem;
     }
@@ -43,5 +51,13 @@ public class DruidStaff extends Item {
 
     public Damaging getDamageSystem() {
         return this.damageSystem;
+    }
+
+    public void setDamageSystem(Damaging ds) {
+        this.damageSystem = ds;
+    }
+
+    public void setHealingSystem(Healing hs) {
+        this.healingSystem = hs;
     }
 }
