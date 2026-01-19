@@ -1,63 +1,88 @@
 package entities;
 
-import capabilities.Damaging;
-import capabilities.Healing;
+import capabilities.*;
 
-public class DruidStaff extends Item {
-    private Healing healingSystem;
-    private Damaging damageSystem;
+public class DruidStaff extends Item implements EnchantableDamaging, EnchantableHealing {
+    private EnchantableHealing healingStrategy;
+    private EnchantableDamaging damageStrategy;
 
-    public DruidStaff(String name, Healing healingSystem, Damaging damageSystem) {
+    public DruidStaff(String name, EnchantableHealing healingStrategy, EnchantableDamaging damageStrategy) {
         super(name);
 
-        if(damageSystem == null) {
-            throw new IllegalArgumentException("Damage system should not be null");
+        if(damageStrategy == null) {
+            throw new IllegalArgumentException("Damage strategy should not be null");
         }
-        if(healingSystem == null) {
-            throw new IllegalArgumentException("Healing system should not be null");
+        if(healingStrategy == null) {
+            throw new IllegalArgumentException("Healing strategy should not be null");
         }
 
-        this.healingSystem = healingSystem;
-        this.damageSystem = damageSystem;
+        this.healingStrategy = healingStrategy;
+        this.damageStrategy = damageStrategy;
     }
 
+    @Override
     public void attack(Target target) {
-        damageSystem.attack(target);
+        damageStrategy.attack(target, this.getEnchantments());
     }
 
-    public void heal(Target target) {
-        this.healingSystem.heal(target);
+    @Override
+    public void attack(Target target, Enchantable enchantments) {
+        this.damageStrategy.attack(target, enchantments);
     }
 
+    @Override
+    public int getDamage(Enchantable enchantments) {
+        return this.damageStrategy.getDamage(enchantments);
+    }
+
+    @Override
     public int getDamage() {
-        return this.damageSystem.getBaseDamages();
+        return this.damageStrategy.getDamage();
     }
 
+    @Override
     public void setDamage(int baseDamages) {
-        this.damageSystem.setBaseDamages(baseDamages);
+        this.damageStrategy.setDamage(baseDamages);
     }
 
-    public int getHealingPower() {
-        return this.healingSystem.getBaseHealing();
+    @Override
+    public void heal(Target target, Enchantable enchantments) {
+        this.healingStrategy.heal(target, enchantments);
     }
 
-    public void setHealingPower(int healingPower) {
-        this.healingSystem.setBaseHealing(healingPower);
+    @Override
+    public void heal(Target target) {
+        this.healingStrategy.heal(target);
     }
 
-    public Healing getHealingSystem() {
-        return healingSystem;
+    @Override
+    public int getHealPower(Enchantable enchantments) {
+        return this.healingStrategy.getHealPower(enchantments);
     }
 
-    public Damaging getDamageSystem() {
-        return this.damageSystem;
+    @Override
+    public int getHealPower() {
+        return this.healingStrategy.getHealPower();
     }
 
-    public void setDamageSystem(Damaging ds) {
-        this.damageSystem = ds;
+    @Override
+    public void setHealPower(int healingPower) {
+        this.healingStrategy.setHealPower(healingPower);
     }
 
-    public void setHealingSystem(Healing hs) {
-        this.healingSystem = hs;
+    public EnchantableHealing getHealingStrategy() {
+        return healingStrategy;
+    }
+
+    public EnchantableDamaging getDamageStrategy() {
+        return this.damageStrategy;
+    }
+
+    public void setDamageStrategy(EnchantableDamaging ds) {
+        this.damageStrategy = ds;
+    }
+
+    public void setHealingStrategy(EnchantableHealing hs) {
+        this.healingStrategy = hs;
     }
 }

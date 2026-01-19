@@ -1,28 +1,47 @@
 package entities;
 
+import capabilities.Enchantable;
+import capabilities.EnchantableHealing;
 import capabilities.Healing;
 
-public class HealthPotion extends Item {
-    private Healing healingSystem;
+public class HealthPotion extends Item implements EnchantableHealing {
+    private EnchantableHealing healingStrategy;
 
-    public HealthPotion(String name, Healing healingSystem) {
+    public HealthPotion(String name, EnchantableHealing healingStrategy) {
         super(name);
-        this.healingSystem = healingSystem;
+        this.healingStrategy = healingStrategy;
     }
 
+    @Override
     public void heal(Target target) {
-        this.healingSystem.heal(target);
+        this.healingStrategy.heal(target);
     }
 
-    public Healing getHealingSystem() {
-        return healingSystem;
+    @Override
+    public void heal(Target target, Enchantable enchantments) {
+        this.healingStrategy.heal(target, enchantments);
     }
 
-    public int getHealingPower() {
-        return this.healingSystem.getBaseHealing();
+    @Override
+    public int getHealPower(Enchantable enchantments) {
+        return this.healingStrategy.getHealPower(enchantments);
     }
 
-    public void setHealingPower(int healingPower) {
-        this.healingSystem.setBaseHealing(healingPower);
+    @Override
+    public int getHealPower() {
+        return this.healingStrategy.getHealPower();
+    }
+
+    @Override
+    public void setHealPower(int healingPower) {
+        this.healingStrategy.setHealPower(healingPower);
+    }
+
+    public EnchantableHealing getHealingStrategy() {
+        return healingStrategy;
+    }
+
+    public void setHealingStrategy(EnchantableHealing healingStrategy) {
+        this.healingStrategy = healingStrategy;
     }
 }

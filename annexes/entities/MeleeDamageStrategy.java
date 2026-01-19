@@ -14,8 +14,9 @@ public class MeleeDamageStrategy implements EnchantableDamaging {
     public void attack(Target target, Enchantable enchantments) {
         if(enchantments == null) {
             this.attack(target);
+        } else {
+            target.takeDamage(getDamage(enchantments));
         }
-        target.takeDamage(getDamage(enchantments));
     }
 
     @Override
@@ -26,21 +27,19 @@ public class MeleeDamageStrategy implements EnchantableDamaging {
     @Override
     public int getDamage(Enchantable enchantments) {
         if(enchantments == null) {
-            return this.getBaseDamages();
+            return this.getDamage();
         }
 
         return enchantments.modifyValue(baseDamages);
     }
 
-
-
     @Override
-    public int getBaseDamages() {
+    public int getDamage() {
         return this.baseDamages;
     }
 
     @Override
-    public void setBaseDamages(int baseDamages) {
+    public void setDamage(int baseDamages) {
         this.baseDamages = baseDamages;
     }
 }

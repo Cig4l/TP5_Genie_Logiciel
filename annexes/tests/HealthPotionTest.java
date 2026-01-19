@@ -1,5 +1,7 @@
 package tests;
 
+import capabilities.EnchantableDamaging;
+import capabilities.EnchantableHealing;
 import entities.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -14,8 +16,8 @@ public class HealthPotionTest {
 
     @BeforeEach
     void setUp() {
-        Healing healingSystem = new HealingMagicStrategy(10);
-        healthPotion = new HealthPotion("Minor Health Potion", healingSystem);
+        EnchantableHealing healingStrategy = new HealingMagicStrategy(10);
+        healthPotion = new HealthPotion("Minor Health Potion", healingStrategy);
         target = new Target(100);
         target.setCurrentHealth(90);
     }
@@ -27,8 +29,8 @@ public class HealthPotionTest {
     }
 
     @Test
-    void shouldReturnCorrectHealingPower() {
-        assertEquals(10, healthPotion.getHealingPower());
+    void shouldReturnCorrectHealPower() {
+        assertEquals(10, healthPotion.getHealPower());
     }
 
     @Test
@@ -38,6 +40,6 @@ public class HealthPotionTest {
 
     @Test
     void shouldHaveStrategy() {
-        assertNotNull(healthPotion.getHealingSystem());
+        assertNotNull(healthPotion.getHealingStrategy());
     }
 }

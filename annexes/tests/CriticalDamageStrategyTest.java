@@ -12,41 +12,41 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 public class CriticalDamageStrategyTest {
     private Target target;
     private int baseDamages;
-    private CriticalDamageStrategy damageSystem;
+    private CriticalDamageStrategy damageStrategy;
 
     @BeforeEach
     void setUp() {
         target = new Target(50);
         baseDamages = 10;
-        damageSystem = new CriticalDamageStrategy(baseDamages, 100);
+        damageStrategy = new CriticalDamageStrategy(baseDamages, 100);
     }
 
     @Test
     void shouldInflictCritDmgOnTarget() {
-        damageSystem.attack(target);
+        damageStrategy.attack(target);
 
         assertEquals(target.getCurrentHealth(), target.getMaxHealth() - (baseDamages * 2));
     }
 
     @Test
     void shouldInflictBasicDmgOnTarget() {
-        damageSystem.setAccuracyPercent(0);
-        damageSystem.attack(target);
+        damageStrategy.setAccuracyPercent(0);
+        damageStrategy.attack(target);
 
         assertEquals(target.getCurrentHealth(), target.getMaxHealth() - baseDamages);
     }
 
     @Test
     void shouldReturnBaseDamages() {
-        assertEquals(baseDamages, damageSystem.getBaseDamages());
+        assertEquals(baseDamages, damageStrategy.getDamage());
     }
 
     @Test
     void shouldRejectNegativeDamages() {
-        damageSystem.setBaseDamages(-5);
+        damageStrategy.setDamage(-5);
 
         Exception exception = assertThrows(IllegalArgumentException.class, () -> {
-            damageSystem.attack(target);
+            damageStrategy.attack(target);
         });
 
         assertTrue(exception.getMessage().contains("Damage cannot be negative"));

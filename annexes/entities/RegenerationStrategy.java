@@ -1,8 +1,9 @@
 package entities;
 
-import capabilities.Healing;
+import capabilities.Enchantable;
+import capabilities.EnchantableHealing;
 
-public class RegenerationStrategy implements Healing {
+public class RegenerationStrategy implements EnchantableHealing {
     private int healingPower;
 
     public RegenerationStrategy(int healingPower) {
@@ -10,19 +11,34 @@ public class RegenerationStrategy implements Healing {
     }
 
     @Override
-    public void heal(Target target) {
-        for(int i=0; i<healingPower; i++) {     // Progressive healing
-            target.heal(2);
+    public void heal(Target target, Enchantable enchantments) {
+        if(enchantments == null) {
+            this.heal(target);
+        } else {
+            this.getHealPower(enchantments);
         }
     }
 
     @Override
-    public int getBaseHealing() {
+    public void heal(Target target) {
+        target.heal(healingPower);
+    }
+
+    @Override
+    public int getHealPower() {
         return this.healingPower;
     }
 
     @Override
-    public void setBaseHealing(int baseHealing) {
-        this.healingPower = baseHealing;
+    public void setHealPower(int healingPower) {
+        this.healingPower = healingPower;
+    }
+
+    @Override
+    public int getHealPower(Enchantable enchantments) {
+        if(enchantments == null) {
+            return this.healingPower;
+        }
+        return enchantments.modifyValue(healingPower);
     }
 }

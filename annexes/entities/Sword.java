@@ -1,48 +1,52 @@
 package entities;
 
 import capabilities.Damaging;
+import capabilities.Enchantable;
+import capabilities.EnchantableDamaging;
 
-public class Sword extends Item implements Damaging {
-    protected Damaging damageSystem;
+public class Sword extends Item implements EnchantableDamaging {
+    protected EnchantableDamaging damageStrategy;
 
-    public Sword(Damaging damageSystem, String name) {
+    public Sword(EnchantableDamaging damageStrategy, String name) {
         super(name);
 
-        if(damageSystem == null) {
-            throw new IllegalArgumentException("Damage system should not be null");
+        if(damageStrategy == null) {
+            throw new IllegalArgumentException("Damage strategy should not be null");
         }
 
-        this.damageSystem = damageSystem;
+        this.damageStrategy = damageStrategy;
     }
 
+    @Override
     public void attack(Target target) {
-        damageSystem.attack(target);
-    }
-
-    // TODO
-    @Override
-    public int getBaseDamages() {
-        return 0;
+        damageStrategy.attack(target, this.getEnchantments());
     }
 
     @Override
-    public void setBaseDamages(int baseDamages) {
-
+    public void attack(Target target, Enchantable enchantments) {
+        this.damageStrategy.attack(target, enchantments);
     }
 
+    @Override
+    public int getDamage(Enchantable enchantments) {
+        return this.damageStrategy.getDamage(enchantments);
+    }
+
+    @Override
     public int getDamage() {
-        return this.damageSystem.getBaseDamages();
+        return this.damageStrategy.getDamage();
     }
 
+    @Override
     public void setDamage(int baseDamages) {
-        this.damageSystem.setBaseDamages(baseDamages);
+        this.damageStrategy.setDamage(baseDamages);
     }
 
-    public Damaging getDamageSystem() {
-        return this.damageSystem;
+    public Damaging getDamageStrategy() {
+        return this.damageStrategy;
     }
 
-    public void setDamageSystem(Damaging ds) {
-        this.damageSystem = ds;
+    public void setDamageStrategy(EnchantableDamaging ds) {
+        this.damageStrategy = ds;
     }
 }

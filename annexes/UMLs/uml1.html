@@ -156,33 +156,33 @@ classDiagram
         +getName() String
     }
     
-    class DamageSystem {
+    class DamageStrategy {
         -int baseDamage
         +attack(Target) void
         +getDamage() int
     }
     
-    class HealingSystem {
+    class HealingStrategy {
         -int healPower
         +heal(Target) void
         +getHealPower() int
     }
     
     class Sword {
-        -DamageSystem damageSystem
+        -DamageStrategy damageStrategy
         +attack(Target) void
         +getDamage() int
     }
     
     class HealthPotion {
-        -HealingSystem healingSystem
+        -HealingStrategy healingStrategy
         +heal(Target) void
         +getHealPower() int
     }
     
     class DruidStaff {
-        -DamageSystem damageSystem
-        -HealingSystem healingSystem
+        -DamageStrategy damageStrategy
+        -HealingStrategy healingStrategy
         +attack(Target) void
         +getDamage() int
         +heal(Target) void
@@ -190,7 +190,7 @@ classDiagram
     }
     
     class PoisonPotion {
-        -DamageSystem damageSystem
+        -DamageStrategy damageStrategy
         +attack(Target) void
         +getDamage() int
     }
@@ -200,11 +200,11 @@ classDiagram
     Item <|-- DruidStaff
     Item <|-- PoisonPotion
     
-    Sword *-- DamageSystem
-    HealthPotion *-- HealingSystem
-    DruidStaff *-- DamageSystem
-    DruidStaff *-- HealingSystem
-    PoisonPotion *-- DamageSystem
+    Sword *-- DamageStrategy
+    HealthPotion *-- HealingStrategy
+    DruidStaff *-- DamageStrategy
+    DruidStaff *-- HealingStrategy
+    PoisonPotion *-- DamageStrategy
             </div>
 
             <div class="note">
@@ -214,11 +214,11 @@ classDiagram
                 <strong>✅ Résolu :</strong>
                 <ul style="margin-left: 20px;">
                     <li>DruidStaff combine les deux systèmes grâce à la composition</li>
-                    <li>PoisonPotion peut attaquer (contient DamageSystem)</li>
+                    <li>PoisonPotion peut attaquer (contient DamageStrategy)</li>
                     <li>Chaque item compose ses capacités selon ses besoins</li>
                 </ul>
                 <strong>⚠️ Limite restante :</strong> Les items sont couplés aux types concrets 
-                (DamageSystem, HealingSystem). C'est ce qu'on résoudra dans la Partie 2 avec les interfaces et le Strategy Pattern.
+                (DamageStrategy, HealingStrategy). C'est ce qu'on résoudra dans la Partie 2 avec les interfaces et le Strategy Pattern.
             </div>
         </div>
     </div>

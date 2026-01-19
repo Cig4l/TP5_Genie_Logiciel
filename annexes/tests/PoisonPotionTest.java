@@ -1,6 +1,8 @@
 package tests;
 
+import capabilities.EnchantableDamaging;
 import entities.BattleMagicStrategy;
+import entities.MeleeDamageStrategy;
 import entities.PoisonPotion;
 import entities.Target;
 import org.junit.jupiter.api.BeforeEach;
@@ -16,8 +18,8 @@ public class PoisonPotionTest {
 
     @BeforeEach
     void setUp() {
-        Damaging damageSystem = new BattleMagicStrategy(50);
-        poisonPotion = new PoisonPotion("Nightshade Potion", damageSystem);
+        EnchantableDamaging damageStrategy = new MeleeDamageStrategy(50);
+        poisonPotion = new PoisonPotion("Nightshade Potion", damageStrategy);
         enemy = new Target(100);
     }
 
@@ -39,6 +41,6 @@ public class PoisonPotionTest {
 
     @Test
     void shouldHaveStrategy() {
-        assertNotNull(poisonPotion.getDamageSystem());
+        assertNotNull(poisonPotion.getDamageStrategy());
     }
 }

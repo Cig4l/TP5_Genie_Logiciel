@@ -1,10 +1,10 @@
 package tests;
 
+import capabilities.EnchantableDamaging;
+import capabilities.EnchantableHealing;
 import entities.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import capabilities.Damaging;
-import capabilities.Healing;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -14,9 +14,9 @@ public class DruidStaffTest {
 
     @BeforeEach
     void setUp() {
-        Damaging damageSystem = new BattleMagicStrategy(50);
-        Healing healingSystem = new HealingMagicStrategy(50);
-        druidStaff = new DruidStaff("Staff of Nausicaä", healingSystem, damageSystem);
+        EnchantableDamaging damageStrategy = new MeleeDamageStrategy(50);
+        EnchantableHealing healingStrategy = new HealingMagicStrategy(50);
+        druidStaff = new DruidStaff("Staff of Nausicaä", healingStrategy, damageStrategy);
         target = new Target(100);
     }
 
@@ -44,33 +44,33 @@ public class DruidStaffTest {
     }
 
     @Test
-    void shouldReturnCorrectHealingPower() {
-        assertEquals(50, druidStaff.getHealingPower());
+    void shouldReturnCorrectHealPower() {
+        assertEquals(50, druidStaff.getHealPower());
     }
 
     @Test
     void shouldHaveHealingStrategy() {
-        assertNotNull(druidStaff.getHealingSystem());
+        assertNotNull(druidStaff.getHealingStrategy());
     }
 
     @Test
-    void shouldHaveDamagingStrategy() {
-        assertNotNull(druidStaff.getDamageSystem());
+    void shouldHaveDamageStrategy () {
+        assertNotNull(druidStaff.getDamageStrategy());
     }
 
     @Test
-    void shouldChangeDamagingStrategy() {
-        Damaging newStrategy = new MeleeDamageStrategy(50);
-        druidStaff.setDamageSystem(newStrategy);
+    void shouldChangeDamageStrategy () {
+        EnchantableDamaging newStrategy = new MeleeDamageStrategy(50);
+        druidStaff.setDamageStrategy(newStrategy);
 
-        assertInstanceOf(MeleeDamageStrategy.class, druidStaff.getDamageSystem());
+        assertInstanceOf(MeleeDamageStrategy.class, druidStaff.getDamageStrategy());
     }
 
     @Test
     void shouldChangeHealingStrategy() {
-        Healing newStrategy = new RegenerationStrategy(50);
-        druidStaff.setHealingSystem(newStrategy);
+        EnchantableHealing newStrategy = new RegenerationStrategy(50);
+        druidStaff.setHealingStrategy(newStrategy);
 
-        assertInstanceOf(RegenerationStrategy.class, druidStaff.getHealingSystem());
+        assertInstanceOf(RegenerationStrategy.class, druidStaff.getHealingStrategy());
     }
 }

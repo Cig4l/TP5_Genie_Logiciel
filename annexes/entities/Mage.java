@@ -3,23 +3,23 @@ package entities;
 import capabilities.Damaging;
 
 public class Mage extends Target {
-    private Damaging damageSystem;
+    private Damaging damageStrategy;
 
-    public Mage(int maxHealth, BattleMagicStrategy damageSystem) {
+    public Mage(int maxHealth, BattleMagicStrategy damageStrategy) {
         super(maxHealth);
 
-        if(damageSystem == null) {
-            throw new IllegalArgumentException("Damage system should not be null");
+        if(damageStrategy == null) {
+            throw new IllegalArgumentException("Damage strategy should not be null");
         }
 
-        this.damageSystem = damageSystem;
+        this.damageStrategy = damageStrategy;
     }
 
     public void attack(Target target) {
-        damageSystem.attack(target);
+        damageStrategy.attack(target);
     }
 
-    public Damaging getDamageSystem() {
-        return this.damageSystem;
+    public Damaging getDamageStrategy() {
+        return this.damageStrategy;
     }
 }

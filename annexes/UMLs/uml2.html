@@ -207,10 +207,10 @@ classDiagram
                     <p><strong>Constructeur Sword :</strong></p>
                     <p style="font-family: monospace; font-size: 14px;">
                         Sword(name, damage) {<br>
-                        &nbsp;&nbsp;this.system = new DamageSystem(damage);<br>
+                        &nbsp;&nbsp;this.strategy = new DamageStrategy(damage);<br>
                         }
                     </p>
-                    <p style="margin-top: 10px;"><strong>Problème :</strong> Sword est couplée à DamageSystem (type concret). 
+                    <p style="margin-top: 10px;"><strong>Problème :</strong> Sword est couplée à DamageStrategy (type concret).
                     Impossible de changer le comportement.</p>
                 </div>
                 

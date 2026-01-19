@@ -8,38 +8,38 @@ import capabilities.Healing;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class HealingSystemTest {
+public class HealingStrategyTest {
     private Target target;
-    private Healing healingSystem;
+    private Healing healingStrategy;
 
     @BeforeEach
     void setUp() {
         target = new Target(50);
         target.setCurrentHealth(40);
-        healingSystem = new HealingMagicStrategy(10);
+        healingStrategy = new HealingMagicStrategy(10);
     }
 
     @Test
     void shouldHealTarget() {
         int initialHealth = target.getCurrentHealth();
-        healingSystem.heal(target);
+        healingStrategy.heal(target);
 
         assertTrue(initialHealth < target.getCurrentHealth());
     }
 
     @Test
     void shouldNotExceedMaxHealth() {
-        healingSystem.heal(target);
+        healingStrategy.heal(target);
 
         assertTrue(target.getCurrentHealth() <= target.getMaxHealth());
     }
 
     @Test
     void shouldNotAcceptNegativeValue() {
-        healingSystem.setBaseHealing(-20);
+        healingStrategy.setHealPower(-20);
 
         Exception exception = assertThrows(IllegalArgumentException.class, () -> {
-            healingSystem.heal(target);
+            healingStrategy.heal(target);
         });
 
         assertTrue(exception.getMessage().contains("Heal amount cannot be negative"));

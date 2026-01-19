@@ -1,8 +1,10 @@
 package entities;
 
 import capabilities.Damaging;
+import capabilities.Enchantable;
+import capabilities.EnchantableDamaging;
 
-public class CriticalDamageStrategy implements Damaging {
+public class CriticalDamageStrategy implements EnchantableDamaging {
     private int baseDamages;
     private int accuracyPercent;
 
@@ -23,13 +25,31 @@ public class CriticalDamageStrategy implements Damaging {
     }
 
     @Override
-    public int getBaseDamages() {
+    public void attack(Target target, Enchantable enchantments) {
+        if(enchantments == null) {
+            this.attack(target);
+        } else {
+            target.takeDamage(getDamage(enchantments));
+        }
+    }
+
+    @Override
+    public int getDamage(Enchantable enchantments) {
+        if(enchantments == null) {
+            return this.getDamage();
+        }
+
+        return enchantments.modifyValue(baseDamages);
+    }
+
+    @Override
+    public int getDamage() {
         return this.baseDamages;
     }
 
     @Override
-    public void setBaseDamages(int baseDamages) {
-        this.baseDamages = baseDamages;
+    public void setDamage(int baseDamages) {
+         this.baseDamages = baseDamages;
     }
 
     public int getAccuracyPercent() {

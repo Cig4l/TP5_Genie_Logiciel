@@ -1,12 +1,12 @@
 package tests;
 
+import capabilities.EnchantableDamaging;
 import entities.BattleMagicStrategy;
 import entities.MeleeDamageStrategy;
 import entities.Sword;
 import entities.Target;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
-import capabilities.Damaging;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -16,8 +16,8 @@ class SwordTest {
 
     @BeforeEach
     void setUp() {
-        Damaging damageSystem = new BattleMagicStrategy(50);
-        sword = new Sword(damageSystem, "Iron Blade");
+        EnchantableDamaging DamageStrategy = new MeleeDamageStrategy(50);
+        sword = new Sword(DamageStrategy, "Stormbringer");
         enemy = new Target(100);
     }
 
@@ -39,23 +39,23 @@ class SwordTest {
 
     @Test
     void shouldHaveStrategy() {
-        assertNotNull(sword.getDamageSystem());
+        assertNotNull(sword.getDamageStrategy());
     }
 
     @Test
     void shouldChangeStrategy() {
-        Damaging newStrategy = new MeleeDamageStrategy(50);
-        sword.setDamageSystem(newStrategy);
+        EnchantableDamaging newStrategy = new MeleeDamageStrategy(50);
+        sword.setDamageStrategy(newStrategy);
 
-        assertInstanceOf(MeleeDamageStrategy.class, sword.getDamageSystem());
+        assertInstanceOf(MeleeDamageStrategy.class, sword.getDamageStrategy());
     }
 
     @Test
-    void damageSystemShouldNotBeNull() {
+    void DamageStrategyShouldNotBeNull() {
         Exception exception = assertThrows(IllegalArgumentException.class, () -> {
             Sword newSword = new Sword(null, "Mournblade");
         });
 
-        assertTrue(exception.getMessage().contains("Damage system should not be null"));
+        assertTrue(exception.getMessage().contains("Damage strategy should not be null"));
     }
 }

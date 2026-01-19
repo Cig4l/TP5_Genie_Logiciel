@@ -8,38 +8,38 @@ import capabilities.Damaging;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class DamageSystemTest {
+class DamageStrategyTest {
     private Target target;
     private int baseDamages;
-    private Damaging damageSystem;
+    private Damaging damageStrategy;
 
     @BeforeEach
     void setUp() {
         target = new Target(50);
         baseDamages = 10;
-        damageSystem = new BattleMagicStrategy(baseDamages);
+        damageStrategy = new BattleMagicStrategy(baseDamages);
     }
 
     @Test
     void shouldInflictDamagesToTarget() {
-        damageSystem.attack(target);
+        damageStrategy.attack(target);
 
         assertTrue(target.getCurrentHealth() < target.getMaxHealth());
     }
 
     @Test
     void shouldReturnBaseDamages() {
-        assertEquals(baseDamages, damageSystem.getBaseDamages());
+        assertEquals(baseDamages, damageStrategy.getDamage());
     }
 
     @Test
     void shouldRejectNegativeDamages() {
-        damageSystem.setBaseDamages(-5);
+        damageStrategy.setDamage(-5);
 
         Exception exception = assertThrows(IllegalArgumentException.class, () -> {
-            damageSystem.attack(target);
+            damageStrategy.attack(target);
         });
 
         assertTrue(exception.getMessage().contains("Damage cannot be negative"));
-    }
+   }
 }

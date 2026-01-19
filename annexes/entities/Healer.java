@@ -3,23 +3,23 @@ package entities;
 import capabilities.Healing;
 
 public class Healer extends Target {
-    private Healing healingSystem;
+    private Healing healingStrategy;
 
-    public Healer(int maxHealth, Healing healingSystem) {
+    public Healer(int maxHealth, Healing healingStrategy) {
         super(maxHealth);
 
-        if(healingSystem == null) {
-            throw new IllegalArgumentException("Healing system should not be null");
+        if(healingStrategy == null) {
+            throw new IllegalArgumentException("Healing strategy should not be null");
         }
 
-        this.healingSystem = healingSystem;
+        this.healingStrategy = healingStrategy;
     }
 
     public void heal(Target target) {
-        this.healingSystem.heal(target);
+        this.healingStrategy.heal(target);
     }
 
-    public Healing getHealingSystem() {
-        return healingSystem;
+    public Healing getHealingStrategy() {
+        return healingStrategy;
     }
 }

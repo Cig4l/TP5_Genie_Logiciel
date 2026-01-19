@@ -17,7 +17,7 @@ public class Target {
     }
     
     public void takeDamage(int damage) {
-        if (damage < 0) {
+        if(damage < 0) {
             throw new IllegalArgumentException("Damage cannot be negative");
         }
         currentHealth = Math.max(0, currentHealth - damage);
